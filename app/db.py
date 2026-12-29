@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 DB_PATH = os.getenv("DB_PATH", "audit.db")
 
 FIELDS = ("amount", "source", "target", "requested_date",
-          "rate_date", "rate", "result", "status", "error_code")
+          "rate_date", "rate", "result", "status", "error_code", "raw_request")
 
 
 def _connect():

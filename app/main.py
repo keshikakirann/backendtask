@@ -57,7 +57,8 @@ def convert(company: str = Depends(get_company), body: bytes = Depends(raw_body)
     try:
         req = ConvertRequest.model_validate_json(body)
     except ValidationError:
-        return fail(company, 422, "INVALID_REQUEST")
+        return fail(company, 422, "INVALID_REQUEST",
+                    raw_request=body[:1000].decode(errors="replace"))
 
     data = {"amount": req.amount, "source": req.source,
             "target": req.target, "requested_date": req.date}
