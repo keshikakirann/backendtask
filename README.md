@@ -515,8 +515,6 @@ Here is what each part does:
 - `docker-compose.yml`: Runs the API and frontend together.
 - `.env.example`: Shows which environment variables are required without exposing actual credentials.
 
-Keep your secrets in `.env` and make sure it is included in `.gitignore`. Never push real API keys or credentials to GitHub.
-
 This structure is simple, readable, and easy to maintain.
 
 ---
