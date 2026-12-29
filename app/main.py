@@ -1,7 +1,7 @@
 import datetime as dt
 from decimal import ROUND_HALF_UP, Decimal
 
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
@@ -72,3 +72,7 @@ def convert(company: str = Depends(get_company), body: bytes = Depends(raw_body)
     # If saving fails, this raises and no unaudited result is returned
     return db.save_record(company, status="SUCCESS", rate=rate,
                           rate_date=rate_date, result=result, **data)
+
+@app.get("/audit")
+def audit(company: str = Depends(get_company), limit: int = Query(50, ge=1, le=100)):
+    return db.get_records(company, limit)
